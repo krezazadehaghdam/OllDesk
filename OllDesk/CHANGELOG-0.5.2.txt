@@ -1,0 +1,25 @@
+OllDesk 0.5.2
+=============
+
+Fixed
+-----
+- Fixed a chat request serialization failure: SQLite message rows are converted
+  to plain dictionaries before being sent to Ollama/OpenAI. This was a cause of
+  HTTP 500 responses from POST /api/chat.
+- Added structured handling for unexpected chat exceptions. Detailed tracebacks
+  are written to the Flask server log; internal details are not exposed to the UI.
+
+Improved
+--------
+- Added a localized animated "Thinking…" / "در حال فکر کردن…" indicator after
+  a message is sent.
+- The indicator is removed on success, provider error, or unexpected failure.
+- The send button remains disabled while the synchronous model request is in
+  progress to prevent accidental duplicate submissions.
+
+Notes
+-----
+- This release keeps the existing non-streaming chat request model. The Thinking
+  indicator shows that the backend request is in progress; it does not display
+  the model's internal reasoning or stream partial answer tokens.
+- No database schema migration is required.

@@ -1,0 +1,9 @@
+OllDesk 0.5.3 - Bidirectional text rendering fix
+
+- Fixed mixed Persian/English text direction in chat messages when the UI language is English.
+- Each rendered message text block now determines its own base direction using HTML dir=auto and CSS unicode-bidi: plaintext.
+- Preserved left-to-right rendering and isolation for code blocks.
+- Made message metadata direction independent from the application UI language.
+- No database schema or user data changes.
+
+Upgrade: replace application source files while preserving data/olldesk.db, users.json, .env, and uploads/.

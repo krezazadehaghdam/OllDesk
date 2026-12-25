@@ -1,0 +1,14 @@
+OllDesk 0.3.2
+
+- Reworked workspace localization around a bidirectional Persian/English dictionary.
+- Added DOM mutation localization so dynamically inserted labels, model status text, and conversation controls follow the selected language.
+- Updated document language/direction and input direction when switching between Persian (RTL) and English (LTR).
+- Added missing translations for conversation groups, filters, move-to-group controls, chat actions, model status, prompts, and common dialogs.
+- Corrected the font-face URL to load the bundled app/static/fonts/Ayandeh.ttf font.
+- Applied Ayandeh as the global font across the workspace, login, and account settings pages.
+- Added cache-busting query versions for CSS and JavaScript assets.
+
+Validation performed:
+- JavaScript syntax check (node --check): passed.
+- Python bytecode compilation (compileall): passed.
+- Flask runtime/browser integration test: not performed in this environment because Flask is not installed.

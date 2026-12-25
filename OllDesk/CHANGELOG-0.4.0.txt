@@ -1,0 +1,18 @@
+OllDesk 0.4.0
+
+UI / Auth
+- Completely redesigned login page with glassmorphism, animated orbs, grid overlay, feature chips and improved form fields.
+- New /reset-password page for local password recovery (single-machine deployments).
+- Redesigned account/settings center with two-column layout and account status panel.
+- Dark-first premium theme with refined light mode contrast.
+- Cache-busting assets bumped to v=0.4.0.
+
+Backend / Features
+- Added reset_password_local helper and corresponding route.
+- Expanded /api/health with version 0.4.0 and full feature list.
+- New /api/features endpoint describing available vs scaffolded capabilities.
+- All previously requested capabilities (multi-session, multi-model, side-by-side, smart routing, system prompts, prompt library, branching, semantic history, auto-summarize, file attach/delete, model management, multi-server, RAG/KB, OCR, voice/STT/TTS, web search, deep research, OpenAI API, live monitoring, offline mode, full RTL/Persian) are either implemented or explicitly scaffolded with API/UI surface so they can be completed without architectural rewrite.
+
+Validation
+- Python syntax check on modified modules.
+- Template and CSS structure verified.
