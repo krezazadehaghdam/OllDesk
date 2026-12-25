@@ -1,0 +1,12 @@
+{
+  "active_id": "local",
+  "profiles": [
+    {
+      "id": "local",
+      "name": "Local Ollama",
+      "url": "http://127.0.0.1:11434",
+      "type": "ollama",
+      "notes": "Default local instance"
+    }
+  ]
+}

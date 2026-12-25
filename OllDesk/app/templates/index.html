@@ -1,0 +1,209 @@
+{% extends "base.html" %}{% block title %}OllDesk — AI Workspace{% endblock %}
+{% block body %}
+<div class="desktop">
+  <header class="topbar">
+    <div class="top-left"><span class="brand-mini">◉ OllDesk</span><span class="top-divider"></span><span id="clock">--:--</span></div>
+    <div class="top-center" data-fa="فضای کاری هوشمند" data-en="AI Workspace">AI Workspace</div>
+    <div class="top-right"><button id="themeToggle" class="top-logout" type="button">◐ <span data-fa="پوسته" data-en="Theme">Theme</span></button>
+<button id="languageToggle" class="top-logout" type="button">EN / FA</button><label class="zoom-control"><span id="zoomLabel">Zoom</span><select id="zoomSelect"><option value="80">80%</option><option value="90">90%</option><option value="100" selected>100%</option><option value="110">110%</option><option value="120">120%</option><option value="130">130%</option><option value="140">140%</option><option value="150">150%</option></select></label>
+<a class="top-logout" href="/settings" data-fa="⚙ حساب کاربری" data-en="⚙ Account">⚙ Account</a><span class="status-dot"></span><span data-fa="فضای کاری" data-en="Workspace">Workspace</span>
+      <form action="{{ url_for('main.logout') }}" method="post"><button class="top-logout">خروج</button></form>
+      <div class="avatar">{{ current_user[:1]|upper }}</div>
+    </div>
+  </header>
+  <main class="workspace">
+    <aside class="sidebar">
+      <div class="sidebar-head"><div><strong data-fa="فضای کاری" data-en="Workspace">فضای کاری</strong><small data-fa="مکالمات شما" data-en="Your conversations">مکالمات شما</small></div><button id="newChat" class="icon-button" title="مکالمه جدید">＋</button></div>
+      <button class="new-chat" id="newChatAlt" data-fa="＋ مکالمه جدید" data-en="＋ New chat">＋ مکالمه جدید</button>
+      <div class="chat-search-wrap">
+        <input id="chatSearch" type="search" autocomplete="off"
+          placeholder="جستجو در گفتگوها…"
+          data-fa-placeholder="جستجو در گفتگوها…"
+          data-en-placeholder="Search conversations…"
+          aria-label="Search conversations">
+        <button type="button" id="chatSearchClear" class="search-clear hidden" title="Clear">×</button>
+      </div>
+      <div id="searchResultsInfo" class="search-results-info hidden"></div>
+      <div class="group-tools"><button id="createGroup" class="new-chat group-create" data-fa="＋ ایجاد گروه" data-en="＋ Create group">＋ Create group</button><button id="manageGroups" class="soft-button" data-fa="مدیریت گروه‌ها" data-en="Manage groups">Manage groups</button><select id="groupFilter" aria-label="Filter by group"><option value="all" data-fa="همه گفتگوها" data-en="All conversations">All conversations</option><option value="ungrouped" data-fa="بدون گروه" data-en="Ungrouped">Ungrouped</option></select><select id="moveToGroup" aria-label="Move conversation to group"><option value="" data-fa="انتقال گفتگوی جاری به…" data-en="Move current chat to…">Move current chat…</option></select></div><div class="side-label" id="recentLabel">RECENTS</div><div id="conversationList" class="conversation-list"></div>
+      <div class="sidebar-bottom">
+        
+        <div class="user-line"><div class="avatar small">{{ current_user[:1]|upper }}</div><div><b>{{ current_user }}</b><small data-fa="حساب کاربری" data-en="Account">حساب کاربری</small></div></div>
+      </div>
+    </aside>
+    <section class="main-panel">
+      <div class="toolbar">
+        <div class="crumb"><span data-fa="فضای کاری" data-en="Workspace">Workspace</span><span class="muted">/</span><b id="chatTitle">گفتگوی جدید</b></div>
+        <div class="toolbar-actions"><button class="soft-button" id="exportChat" data-fa="⇩ خروجی HTML" data-en="⇩ Export HTML">⇩ Export HTML</button>
+<button class="soft-button" id="branchChat" data-fa="⑂ شاخه‌سازی" data-en="⑂ Branch">⑂ Branch</button>
+<button class="soft-button danger-button" id="deleteChat" data-fa="⌫ حذف" data-en="⌫ Delete">⌫ Delete</button>
+<button class="soft-button" id="openModelsManager" data-fa="◈ مدل‌ها" data-en="◈ Models">◈ مدل‌ها</button>
+<button class="soft-button" id="refreshModels" data-fa="⟳ بروزرسانی مدل‌ها" data-en="⟳ Refresh models">⟳ بروزرسانی مدل‌ها</button><span id="connectionState" class="connection">در انتظار اتصال</span></div>
+      </div>
+      <div class="chat-layout">
+        <section class="chat-area">
+          <div id="welcome" class="welcome">
+            <div class="welcome-orb"><span>✳</span></div>
+            <div class="eyebrow" data-fa="فضای کاری هوش مصنوعی شما" data-en="YOUR AI WORKSPACE">YOUR AI WORKSPACE</div>
+            <h1><span data-fa="سلام،" data-en="Hello,"></span> {{ current_user }} 👋</h1>
+            <p data-fa="امروز روی چه چیزی کار می‌کنیم؟" data-en="What are we working on today?">امروز روی چه چیزی کار می‌کنیم؟</p>
+            <div class="suggestions">
+              <button data-prompt="یک اسکریپت پایتون برای بررسی وضعیت سرویس‌های لینوکس بنویس">⌘ <span>کدنویسی و اسکریپت</span></button>
+              <button data-prompt="این مفهوم را مرحله به مرحله توضیح بده: معماری RAG">◈ <span>یادگیری و تحقیق</span></button>
+              <button data-prompt="برای من یک چک‌لیست امنیتی سرور لینوکس تهیه کن">⛨ <span>تحلیل امنیتی</span></button>
+            </div>
+          </div>
+          <div id="messages" class="messages"></div>
+          <div class="composer-wrap">
+            <div id="attachments" class="attachments"></div>
+            <div class="composer">
+              <textarea id="prompt" rows="1" placeholder="پیام خود را بنویسید... (Enter برای ارسال، Shift+Enter برای خط جدید)"></textarea>
+              <div class="composer-bottom">
+                <div class="composer-tools">
+                  <label class="tool-button" title="پیوست فایل">＋<input type="file" id="fileInput" hidden></label>
+                  <select id="provider"><option value="ollama">Ollama Local</option><option value="openai">OpenAI API</option></select>
+                  <select id="model"><option value="">ابتدا مدل‌ها را دریافت کنید</option></select>
+                  <button id="settingsToggle" class="tool-button" title="تنظیمات گفتگو" aria-label="Chat settings">⚙</button>
+                </div>
+                <button id="send" class="send-button"><span data-fa="ارسال" data-en="Send">ارسال</span> <span>↑</span></button>
+              </div>
+            </div>
+            <div class="composer-hint" data-fa="OllDesk ممکن است پاسخ نادرست تولید کند. اطلاعات حساس را با احتیاط وارد کنید." data-en="OllDesk may generate incorrect responses. Avoid sharing sensitive information.">OllDesk ممکن است پاسخ نادرست تولید کند. اطلاعات حساس را با احتیاط وارد کنید.</div>
+          </div>
+        </section>
+        <aside class="inspector">
+          <div class="inspector-title"><span>◫</span> <span data-fa="پنل وضعیت" data-en="System overview">پنل وضعیت</span></div>
+          <div class="panel-card">
+            <div class="card-heading"><span data-fa="مدل فعال" data-en="Active model">مدل فعال</span> <span class="live-pill">LIVE</span></div>
+            <div id="activeModel" class="active-model">انتخاب نشده</div>
+            <small id="activeProvider" class="muted">Ollama Provider</small>
+          </div>
+          <div class="panel-card">
+            <div class="card-heading"><span data-fa="منابع سیستم" data-en="System resources">منابع سیستم</span> <span class="muted">●</span></div>
+            <div class="resource"><div><span>CPU</span><b id="cpuValue">—</b></div><div class="progress"><i id="cpuBar"></i></div></div>
+            <div class="resource"><div><span>RAM</span><b id="ramValue">—</b></div><div class="progress"><i id="ramBar"></i></div></div>
+            <div class="resource"><div><span>Disk</span><b id="diskValue">—</b></div><div class="progress"><i id="diskBar"></i></div></div>
+          </div>
+          <div class="panel-card quick-stats"><div class="card-heading" data-fa="آخرین پاسخ" data-en="Last response">آخرین پاسخ</div><div><b id="lastLatency">—</b><small data-fa="زمان پاسخ" data-en="Response time">زمان پاسخ</small></div><div><b id="lastTps">—</b><small data-fa="توکن بر ثانیه" data-en="Tokens / sec">Tokens / sec</small></div></div>
+          
+          <div class="version">OLLDESK · 0.5.1</div>
+        </aside>
+      </div>
+    </section>
+  </main>
+</div>
+<div id="settingsModal" class="modal hidden"><div class="modal-card"><div class="modal-head"><h3 data-fa="تنظیمات گفتگو و API" data-en="Chat & API settings">تنظیمات گفتگو و API</h3><button id="closeSettings">✕</button></div>
+<label data-fa="نشانی Ollama" data-en="Ollama Endpoint">Ollama Endpoint</label>
+<input id="endpoint" value="http://127.0.0.1:11434" placeholder="http://127.0.0.1:11434">
+<label data-fa="کلید OpenAI API (برای گفتگو آنلاین با ChatGPT)" data-en="OpenAI API Key (for online ChatGPT)">OpenAI API Key</label>
+<input id="openaiKey" type="password" autocomplete="off" placeholder="sk-...">
+<p class="modal-hint" data-fa="کلید فقط در مرورگر شما ذخیره می‌شود و به سرور ارسال نمی‌گردد مگر هنگام درخواست چت." data-en="The key is stored only in your browser and sent only when chatting with OpenAI.">کلید فقط در مرورگر شما ذخیره می‌شود.</p>
+<label data-fa="دستور سیستمی" data-en="System Prompt">System Prompt</label>
+<textarea id="systemPrompt" rows="5" placeholder="دستورالعمل اختصاصی این گفتگو..."></textarea>
+<div class="modal-actions"><button id="saveSettings" class="primary" data-fa="ذخیره" data-en="Save">ذخیره</button></div></div></div>
+
+<div id="modelsModal" class="modal hidden" role="dialog" aria-modal="true">
+  <div class="modal-card models-card">
+    <div class="modal-head">
+      <h3 data-fa="مدیریت مدل‌ها و سرورها" data-en="Models & Servers Manager">مدیریت مدل‌ها و سرورها</h3>
+      <button id="closeModelsModal" type="button">✕</button>
+    </div>
+    <div class="models-tabs">
+      <button type="button" class="models-tab active" data-tab="installed" data-fa="مدل‌های نصب‌شده" data-en="Installed">مدل‌های نصب‌شده</button>
+      <button type="button" class="models-tab" data-tab="running" data-fa="در حافظه" data-en="In memory">در حافظه</button>
+      <button type="button" class="models-tab" data-tab="params" data-fa="پارامترها" data-en="Parameters">پارامترها</button>
+      <button type="button" class="models-tab" data-tab="servers" data-fa="سرورها / LAN" data-en="Servers / LAN">سرورها / LAN</button>
+      <button type="button" class="models-tab" data-tab="bench" data-fa="Benchmark" data-en="Benchmark">Benchmark</button>
+    </div>
+
+    <div class="models-pane" data-pane="installed">
+      <div class="models-toolbar">
+        <input id="pullModelName" placeholder="llama3.2:latest" />
+        <button type="button" id="pullModelBtn" class="primary" data-fa="نصب / Pull" data-en="Install / Pull">نصب / Pull</button>
+        <button type="button" id="reloadModelsBtn" class="soft-button" data-fa="بروزرسانی" data-en="Refresh">بروزرسانی</button>
+      </div>
+      <div id="modelsInstalledList" class="models-list"></div>
+      <div id="modelDetailsBox" class="model-details hidden"></div>
+    </div>
+
+    <div class="models-pane hidden" data-pane="running">
+      <div class="models-toolbar">
+        <button type="button" id="reloadRunningBtn" class="soft-button" data-fa="بروزرسانی حافظه" data-en="Refresh memory">بروزرسانی حافظه</button>
+      </div>
+      <div id="modelsRunningList" class="models-list"></div>
+    </div>
+
+    <div class="models-pane hidden" data-pane="params">
+      <p class="pane-hint" data-fa="این پارامترها برای درخواست‌های چت بعدی روی مدل فعال اعمال می‌شوند." data-en="These parameters apply to the next chat requests for the active model.">این پارامترها برای درخواست‌های چت بعدی اعمال می‌شوند.</p>
+      <div class="params-grid">
+        <label>Temperature <input id="paramTemp" type="number" min="0" max="2" step="0.05" value="0.7"></label>
+        <label>Top P <input id="paramTopP" type="number" min="0" max="1" step="0.05" value="0.9"></label>
+        <label>Top K <input id="paramTopK" type="number" min="0" max="200" step="1" value="40"></label>
+        <label>Context Length (num_ctx) <input id="paramCtx" type="number" min="512" max="131072" step="256" value="4096"></label>
+        <label>Repeat Penalty <input id="paramRepeat" type="number" min="0.5" max="2" step="0.05" value="1.1"></label>
+        <label>Seed (−1 = random) <input id="paramSeed" type="number" step="1" value="-1"></label>
+      </div>
+      <div class="modal-actions">
+        <button type="button" id="saveParamsBtn" class="primary" data-fa="ذخیره پارامترها" data-en="Save parameters">ذخیره پارامترها</button>
+      </div>
+    </div>
+
+    <div class="models-pane hidden" data-pane="servers">
+      <div class="models-toolbar">
+        <input id="profileName" placeholder="Home LAN" />
+        <input id="profileUrl" placeholder="http://192.168.1.20:11434" />
+        <button type="button" id="addProfileBtn" class="primary" data-fa="افزودن سرور" data-en="Add server">افزودن سرور</button>
+      </div>
+      <div id="profilesList" class="models-list"></div>
+    </div>
+
+    <div class="models-pane hidden" data-pane="bench">
+      <div class="models-toolbar">
+        <select id="benchModelSelect"></select>
+        <button type="button" id="runBenchBtn" class="primary" data-fa="اجرای Benchmark" data-en="Run benchmark">اجرای Benchmark</button>
+      </div>
+      <div id="benchResults" class="bench-results"></div>
+    </div>
+  </div>
+</div>
+
+<div id="featuresModal" class="modal features-modal hidden" role="dialog" aria-modal="true" aria-labelledby="featuresTitle">
+  <div class="modal-card features-card">
+    <div class="modal-head">
+      <h3 id="featuresTitle" data-fa="قابلیت‌های فعال OllDesk" data-en="Active OllDesk Features">قابلیت‌های فعال OllDesk</h3>
+      <button id="closeFeatures" type="button" aria-label="Close">✕</button>
+    </div>
+    <p class="features-intro" data-fa="پس از ورود، این قابلیت‌ها در فضای کاری شما آماده استفاده هستند:" data-en="After sign-in, these features are ready in your workspace:">پس از ورود، این قابلیت‌ها در فضای کاری شما آماده استفاده هستند:</p>
+    <ul class="features-list">
+      <li><span class="f-icon">💬</span><span data-fa="چند مکالمه هم‌زمان (Multi-Session)" data-en="Multi-session conversations">چند مکالمه هم‌زمان (Multi-Session)</span></li>
+      <li><span class="f-icon">🤖</span><span data-fa="چت با چند مدل (Ollama + OpenAI)" data-en="Multi-model chat (Ollama + OpenAI)">چت با چند مدل (Ollama + OpenAI)</span></li>
+      <li><span class="f-icon">🔑</span><span data-fa="اتصال به ChatGPT با API Key" data-en="ChatGPT via OpenAI API key">اتصال به ChatGPT با API Key</span></li>
+      <li><span class="f-icon">📝</span><span data-fa="System Prompt اختصاصی برای هر گفتگو" data-en="Per-chat custom System Prompt">System Prompt اختصاصی برای هر گفتگو</span></li>
+      <li><span class="f-icon">⑂</span><span data-fa="شاخه‌سازی مکالمات (Branching)" data-en="Conversation branching">شاخه‌سازی مکالمات (Branching)</span></li>
+      <li><span class="f-icon">📁</span><span data-fa="گروه‌بندی گفتگوها" data-en="Conversation groups">گروه‌بندی گفتگوها</span></li>
+      <li><span class="f-icon">📎</span><span data-fa="پیوست و حذف فایل در گفتگو" data-en="File attach & remove in chats">پیوست و حذف فایل در گفتگو</span></li>
+      <li><span class="f-icon">💻</span><span data-fa="نمایش زیبای سورس‌کد با دکمه کپی" data-en="Beautiful code blocks with copy button">نمایش زیبای سورس‌کد با دکمه کپی</span></li>
+      <li><span class="f-icon">⇩</span><span data-fa="خروجی HTML از گفتگو" data-en="HTML export of conversations">خروجی HTML از گفتگو</span></li>
+      <li><span class="f-icon">🌐</span><span data-fa="رابط کامل فارسی (RTL) و انگلیسی" data-en="Full Persian RTL + English UI">رابط کامل فارسی (RTL) و انگلیسی</span></li>
+      <li><span class="f-icon">◐</span><span data-fa="تم روشن / تاریک + تنظیم زوم" data-en="Light/Dark theme + zoom">تم روشن / تاریک + تنظیم زوم</span></li>
+      <li><span class="f-icon">📊</span><span data-fa="مانیتورینگ لحظه‌ای CPU / RAM / Disk" data-en="Live CPU / RAM / Disk monitoring">مانیتورینگ لحظه‌ای CPU / RAM / Disk</span></li>
+      <li><span class="f-icon">🔌</span><span data-fa="تنظیم Endpoint برای Ollama (محلی / LAN)" data-en="Ollama endpoint (local / LAN)">تنظیم Endpoint برای Ollama (محلی / LAN)</span></li>
+      <li><span class="f-icon">🔒</span><span data-fa="ورود امن + تغییر گذرواژه" data-en="Secure login + password change">ورود امن + تغییر گذرواژه</span></li>
+      <li><span class="f-icon">📴</span><span data-fa="حالت آفلاین واقعی با مدل‌های محلی" data-en="True offline mode with local models">حالت آفلاین واقعی با مدل‌های محلی</span></li>
+    
+      <li><span class="f-icon">🔍</span><span data-fa="جستجو در گفتگوهای قبلی" data-en="Search previous conversations">جستجو در گفتگوهای قبلی</span></li>
+      <li><span class="f-icon">◈</span><span data-fa="مدیریت و نصب مدل‌ها از داخل برنامه" data-en="In-app model install & management">مدیریت و نصب مدل‌ها از داخل برنامه</span></li>
+      <li><span class="f-icon">🧠</span><span data-fa="مشخصات مدل، RAM/VRAM، Pin/Unload" data-en="Model specs, RAM/VRAM, Pin/Unload">مشخصات مدل، RAM/VRAM، Pin/Unload</span></li>
+      <li><span class="f-icon">🛰</span><span data-fa="چند سرور Ollama و پروفایل LAN" data-en="Multi Ollama servers & LAN profiles">چند سرور Ollama و پروفایل LAN</span></li>
+      <li><span class="f-icon">⏱</span><span data-fa="Benchmark و پارامترهای Context/Temp" data-en="Benchmark & Context/Temp parameters">Benchmark و پارامترهای Context/Temp</span></li>
+</ul>
+    <div class="modal-actions features-actions">
+      <label class="dont-show">
+        <input type="checkbox" id="featuresDontShow">
+        <span data-fa="دیگر نمایش نده" data-en="Don't show again">دیگر نمایش نده</span>
+      </label>
+      <button id="featuresOk" class="primary" type="button" data-fa="شروع کار" data-en="Get started">شروع کار</button>
+    </div>
+  </div>
+</div>
+<script src="{{ url_for('static',filename='js/app.js') }}?v=0.5.1"></script>
+{% endblock %}

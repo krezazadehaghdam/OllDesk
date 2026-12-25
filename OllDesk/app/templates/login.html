@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}OllDesk | ورود{% endblock %}
+{% block body %}
+<div class="auth-shell">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <main class="auth-card glass-card">
+    <div class="auth-top">
+      <div class="auth-controls">
+        <button id="authTheme" type="button" class="icon-btn" aria-label="Theme" title="Theme">◐</button>
+        <button id="authLanguage" type="button" class="icon-btn">EN</button>
+      </div>
+    </div>
+
+    <div class="brand-center">
+      <img src="{{ url_for('static', filename='img/logo.png') }}?v=0.4.5" alt="OllDesk" class="brand-logo" width="72" height="72">
+      <div class="brand-title">OllDesk</div>
+    </div>
+
+    <div class="auth-kicker" data-fa="فضای کاری هوش مصنوعی محلی" data-en="LOCAL AI WORKSPACE">LOCAL AI WORKSPACE</div>
+
+    {% if error %}
+    <div class="auth-error" role="alert">
+      <span class="error-icon">!</span>
+      <span data-fa="نام کاربری یا گذرواژه نادرست است." data-en="The username or password is incorrect.">The username or password is incorrect.</span>
+    </div>
+    {% endif %}
+
+    <form method="post" class="auth-form" autocomplete="on">
+      <div class="field">
+        <label for="username" data-fa="نام کاربری" data-en="Username">Username</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">👤</span>
+          <input id="username" name="username" autocomplete="username" required autofocus placeholder="Username">
+        </div>
+      </div>
+      <div class="field">
+        <label for="password" data-fa="گذرواژه" data-en="Password">Password</label>
+        <div class="input-wrap">
+          <span class="input-icon" aria-hidden="true">🔒</span>
+          <input id="password" type="password" name="password" autocomplete="current-password" required placeholder="••••••••••">
+        </div>
+      </div>
+      <button class="auth-submit" type="submit">
+        <span data-fa="ورود به OllDesk" data-en="Sign in to OllDesk">Sign in to OllDesk</span>
+        <span class="submit-arrow">↗</span>
+      </button>
+    </form>
+
+    <div class="auth-features">
+      <div class="feat-item"><span>⚡</span><span data-fa="چند مدل همزمان" data-en="Multi-model">Multi-model</span></div>
+      <div class="feat-item"><span>📚</span><span data-fa="RAG و دانش" data-en="RAG & Knowledge">RAG & Knowledge</span></div>
+      <div class="feat-item"><span>🔒</span><span data-fa="کاملاً محلی" data-en="Fully local">Fully local</span></div>
+    </div>
+
+    <div class="auth-foot">
+      <span class="secure-dot"></span>
+      <span data-fa="محیط محلی شما · ورود امن · بدون ارسال داده به بیرون" data-en="Your local environment · Secure sign-in · No data leaves your machine">Your local environment · Secure sign-in</span>
+    </div>
+  </main>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const lang = () => localStorage.getItem("olldesk.lang") || "fa";
+  function apply() {
+    const l = lang();
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "fa" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-fa][data-en]").forEach(e => e.textContent = e.dataset[l]);
+    $("authLanguage").textContent = l === "fa" ? "EN" : "FA";
+    document.title = l === "fa" ? "ورود | OllDesk" : "Sign in | OllDesk";
+    const u = document.querySelector("#username");
+    const p = document.querySelector("#password");
+    if (u) u.placeholder = l === "fa" ? "نام کاربری" : "Username";
+    if (p) p.placeholder = l === "fa" ? "گذرواژه" : "Password";
+  }
+  document.body.dataset.theme = localStorage.getItem("olldesk.theme") || "dark";
+  $("authLanguage").onclick = () => { localStorage.setItem("olldesk.lang", lang() === "fa" ? "en" : "fa"); apply(); };
+  $("authTheme").onclick = () => {
+    const t = document.body.dataset.theme === "dark" ? "light" : "dark";
+    document.body.dataset.theme = t;
+    localStorage.setItem("olldesk.theme", t);
+  };
+  apply();
+})();
+</script>
+{% endblock %}

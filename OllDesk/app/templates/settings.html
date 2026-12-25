@@ -1,0 +1,123 @@
+{% extends "base.html" %}
+{% block title %}OllDesk | حساب کاربری{% endblock %}
+{% block body %}
+<div class="auth-shell settings-shell">
+  <div class="auth-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="grid-overlay"></div>
+  </div>
+  <main class="auth-card glass-card settings-auth-card wide-card">
+    <div class="auth-top">
+      <a class="back-link" href="/" data-fa="← بازگشت به فضای کاری" data-en="← Back to workspace">← Back to workspace</a>
+      <div class="auth-controls">
+        <button id="settingsTheme" type="button" class="icon-btn">◐</button>
+        <button id="settingsLanguage" type="button" class="icon-btn">EN</button>
+      </div>
+    </div>
+
+    <div class="settings-header">
+      <div class="settings-icon-wrap"><span class="settings-icon">⌘</span></div>
+      <div>
+        <div class="auth-kicker" data-fa="حساب کاربری" data-en="ACCOUNT">ACCOUNT</div>
+        <h1 data-fa="مرکز حساب و امنیت" data-en="Account & Security Center">Account & Security Center</h1>
+        <p class="auth-subtitle" data-fa="مدیریت گذرواژه، تنظیمات امنیتی و اطلاعات حساب." data-en="Manage password, security settings and account details.">Manage password, security settings and account details.</p>
+      </div>
+    </div>
+
+    <div class="settings-grid">
+      <section class="settings-panel">
+        <h2 data-fa="تغییر گذرواژه" data-en="Change password">Change password</h2>
+        <form id="passwordForm" class="auth-form">
+          <div class="field">
+            <label for="currentPassword" data-fa="گذرواژه فعلی" data-en="Current password">Current password</label>
+            <div class="input-wrap">
+              <input id="currentPassword" type="password" required autocomplete="current-password">
+            </div>
+          </div>
+          <div class="field">
+            <label for="newPassword" data-fa="گذرواژه جدید · حداقل ۱۲ نویسه" data-en="New password · 12 characters minimum">New password · 12 characters minimum</label>
+            <div class="input-wrap">
+              <input id="newPassword" type="password" minlength="12" required autocomplete="new-password">
+            </div>
+          </div>
+          <div class="field">
+            <label for="confirmPassword" data-fa="تکرار گذرواژه جدید" data-en="Confirm new password">Confirm new password</label>
+            <div class="input-wrap">
+              <input id="confirmPassword" type="password" minlength="12" required autocomplete="new-password">
+            </div>
+          </div>
+          <button class="auth-submit" type="submit">
+            <span data-fa="به‌روزرسانی گذرواژه" data-en="Update password">Update password</span>
+            <span class="submit-arrow">↗</span>
+          </button>
+          <div id="passwordStatus" role="status" aria-live="polite"></div>
+        </form>
+      </section>
+
+      <section class="settings-panel info-panel">
+        <h2 data-fa="وضعیت حساب" data-en="Account status">Account status</h2>
+        <ul class="info-list">
+          <li><span data-fa="کاربر" data-en="User">User</span><strong>{{ current_user }}</strong></li>
+          <li><span data-fa="حالت" data-en="Mode">Mode</span><strong data-fa="محلی · امن" data-en="Local · Secure">Local · Secure</strong></li>
+          <li><span data-fa="پشتیبانی" data-en="Support">Support</span><strong>Multi-session · Multi-model · RAG</strong></li>
+          <li><span data-fa="نسخه" data-en="Version">Version</span><strong>OllDesk 0.4.0</strong></li>
+        </ul>
+        <div class="feature-chips">
+          <span class="chip" data-fa="چند مکالمه" data-en="Multi-session">Multi-session</span>
+          <span class="chip" data-fa="مقایسه مدل" data-en="Side-by-side">Side-by-side</span>
+          <span class="chip" data-fa="Knowledge Base" data-en="Knowledge Base">Knowledge Base</span>
+          <span class="chip" data-fa="مانیتورینگ" data-en="Monitoring">Monitoring</span>
+        </div>
+      </section>
+    </div>
+  </main>
+</div>
+<script>
+(() => {
+  const $ = id => document.getElementById(id);
+  const lang = () => localStorage.getItem("olldesk.lang") || "fa";
+  function apply() {
+    const l = lang();
+    document.documentElement.lang = l;
+    document.documentElement.dir = l === "fa" ? "rtl" : "ltr";
+    document.querySelectorAll("[data-fa][data-en]").forEach(e => e.textContent = e.dataset[l]);
+    $("settingsLanguage").textContent = l === "fa" ? "EN" : "FA";
+    document.title = l === "fa" ? "حساب کاربری | OllDesk" : "Account | OllDesk";
+  }
+  document.body.dataset.theme = localStorage.getItem("olldesk.theme") || "dark";
+  $("settingsTheme").onclick = () => {
+    const t = document.body.dataset.theme === "dark" ? "light" : "dark";
+    document.body.dataset.theme = t;
+    localStorage.setItem("olldesk.theme", t);
+  };
+  $("settingsLanguage").onclick = () => { localStorage.setItem("olldesk.lang", lang() === "fa" ? "en" : "fa"); apply(); };
+  apply();
+  $("passwordForm").addEventListener("submit", async e => {
+    e.preventDefault();
+    const status = $("passwordStatus"), l = lang();
+    const a = $("newPassword").value, b = $("confirmPassword").value;
+    if (a !== b) {
+      status.textContent = l === "fa" ? "گذرواژه‌های جدید یکسان نیستند." : "The new passwords do not match.";
+      status.className = "status-error";
+      return;
+    }
+    try {
+      const r = await fetch("/api/password", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ current_password: $("currentPassword").value, new_password: a })
+      });
+      const d = await r.json();
+      if (!r.ok) throw Error(d.error || "Failed");
+      status.textContent = l === "fa" ? "گذرواژه با موفقیت تغییر کرد. در حال انتقال…" : "Password updated. Redirecting…";
+      status.className = "status-success";
+      setTimeout(() => location.href = "/login", 1200);
+    } catch (err) {
+      status.textContent = err.message;
+      status.className = "status-error";
+    }
+  });
+})();
+</script>
+{% endblock %}
