@@ -12,15 +12,15 @@ OllDesk runs on **Linux and Windows**. The application is served locally and ope
 
 ### Main workspace
 
-![OllDesk main workspace](assets/olldesk-overview.png)
+![OllDesk main workspace](OllDesk/assets/olldesk-overview.png)
 
 ### Login page
 
-![OllDesk conversation view](assets/olldesk-chat.png)
+![OllDesk conversation view](OllDesk/assets/olldesk-chat.png)
 
 ### Also a user can reset their password
 
-![OllDesk workspace navigation and system overview](assets/olldesk-workspace-and-system.png)
+![OllDesk workspace navigation and system overview](OllDesk/assets/olldesk-workspace-and-system.png)
 
 ## Highlights
 
