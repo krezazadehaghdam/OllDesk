@@ -1,0 +1,8 @@
+{
+  "users": {
+    "admin": {
+      "password_hash": "scrypt:32768:8:1$vwF9QNBOxlKw3hNN$66b6de383c6ea61b46be93a01636c7fe73077178e66582d9d2f3053af1cfceccb3b1778d7d82732389f369a27a0f01bdf2e3263ae76069e92cfde9a07b415a55",
+      "active": true
+    }
+  }
+}
